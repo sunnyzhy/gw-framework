@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration status="WARN">
+    <properties>
+        <!-- 定义日志文件的存储路径 -->
+        <property name="LOG_PATH" value="./log"/>
+        <!-- 文件的日志格式 -->
+        <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"/>
+        <!-- 控制台的日志格式和颜色渲染 -->
+        <property name="CONSOLE_LOG_PATTERN"
+                  value="%style{%d{yyyy-MM-dd HH:mm:ss.SSS}}{bright,green} %highlight{${LOG_LEVEL_PATTERN:-%5p}} %style{%pid}{magenta} %style{---}{bright,blue} %style{[%15.15t]}{bright,yellow} %style{%-40.40logger{39}}{cyan} %style{:}{red} %m%n%throwable"/>
+    </properties>
+
+    <appenders>
+        <!-- 输出到控制台 -->
+        <console name="console" target="SYSTEM_OUT">
+            <!-- 输出到控制台的日志格式，一定要启用ansi，否则颜色渲染无效 -->
+            <patternLayout pattern="${CONSOLE_LOG_PATTERN}" disableAnsi="false" noConsoleNoAnsi="false"/>
+        </console>
+
+        <rollingFile name="file" fileName="${LOG_PATH}/run.log"
+                     filePattern="${LOG_PATH}/run.%d{yyyyMMdd}.%i.log.gz">
+            <patternLayout pattern="${LOG_PATTERN}"/>
+            <policies>
+                <sizeBasedTriggeringPolicy size="10MB"/>
+            </policies>
+            <defaultRolloverStrategy max="5">
+                <delete basePath="${LOG_PATH}/" maxDepth="1">
+                    <ifFileName glob="*.log.gz" />
+                    <ifLastModified age="2d" />
+                </delete>
+            </defaultRolloverStrategy>
+        </rollingFile>
+    </appenders>
+
+    <loggers>
+        <root level="INFO">
+            <appender-ref ref="console"/>
+            <appender-ref ref="file"/>
+        </root>
+    </loggers>
+</configuration>

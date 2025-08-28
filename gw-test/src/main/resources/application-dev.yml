@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    druid:
+      stat-view-servlet:
+        login-username: admin
+        login-password: admin
+    url: jdbc:mysql://20.0.0.252:3306/test?characterEncodeing=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: ENCRY(1w0D+zVpY84SEcgzk8c6Ow==)

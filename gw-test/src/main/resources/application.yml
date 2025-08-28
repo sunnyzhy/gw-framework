@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gw-test
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    druid: # druid 监控页面 http://127.0.0.1:8080/druid
+      filters: stat,wall,slf4j # 开启 SQL 监控、SQL 防火墙
+      web-stat-filter:
+        enabled: true # 开启 Web应用、URI 监控
+        url-pattern: /*  # 监控所有请求
+        session-stat-enable: true  # 开启 Session 统计功能（核心）
+        exclusions: "*.js,*.gif,*.jpg,*.bmp,*.png,*.css,*.ico,/druid/*"
+      stat-view-servlet:
+        enabled: true # 开启 Druid 监控
+        allow:   # allow没有配置或者为空，则允许所有访问
+      initial-size: 1
+      max-active: 20
+      min-idle: 1
+      test-on-borrow: false # true：连接池会先执行一个简单的 SQL 语句（如 SELECT 1）验证连接是否有效，无效则销毁并重建新连接；false：连接池直接返回连接，不做有效性验证。
+      test-while-idle: true  # 推荐开启：空闲时验证连接有效性（替代 test-on-borrow）
+    type: com.alibaba.druid.pool.DruidDataSource
+  profiles:
+    active: @environment@
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
